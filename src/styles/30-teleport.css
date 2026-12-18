@@ -1,0 +1,91 @@
+/* --- 传送菜单按钮 --- */
+#传送点菜单 {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1ae6;
+  border: 2px solid #4a4a4a;
+  border-radius: 12px;
+  padding: 20px;
+  width: 80vmin;
+  max-width: 600px;
+  color: #e0e0e0;
+  z-index: 10000;
+  box-shadow: 0 0 30px #00000080;
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+#传送点菜单 .菜单操作按钮 {
+  padding: 5px 10px;
+  /* 统一基础内边距 */
+  font-size: 0.9em;
+  /* 统一基础字号 */
+  border: 1px solid transparent;
+  /* 初始透明边框 */
+  border-radius: 5px;
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* 平滑过渡 */
+  font-family: inherit;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  /* 基础阴影 */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  display: inline-flex;
+  /* 保证图标和文字对齐 */
+  align-items: center;
+  gap: 4px;
+  /* 图标和文字间距 */
+}
+#传送点菜单 .菜单操作按钮:hover {
+  transform: translateY(-2px);
+  /* 悬浮上移 */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  /* 更深的阴影 */
+}
+#传送点菜单 .菜单操作按钮:active {
+  transform: translateY(0px) scale(0.95);
+  /* 按下效果 */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  /* 内阴影 */
+}
+/* 传送按钮 (绿色系) */
+#传送点菜单 .传送菜单按钮-传送 {
+  background: linear-gradient(145deg, #4caf50, #388e3c);
+  border-color: #66bb6a;
+  box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+}
+#传送点菜单 .传送菜单按钮-传送:hover {
+  background: linear-gradient(145deg, #66bb6a, #4caf50);
+  border-color: #81c784;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+/* 删除按钮 (深红/灰红系) */
+#传送点菜单 .传送菜单按钮-删除 {
+  background: linear-gradient(145deg, #7f0000, #9e2b25);
+  /* 更深的红色 */
+  border-color: #b71c1c;
+  box-shadow: 0 2px 5px rgba(127, 0, 0, 0.3);
+}
+#传送点菜单 .传送菜单按钮-删除:hover {
+  background: linear-gradient(145deg, #9e2b25, #b71c1c);
+  border-color: #d32f2f;
+  box-shadow: 0 4px 12px rgba(127, 0, 0, 0.4);
+}
+#传送点菜单 .传送菜单按钮-保存 {
+  background: linear-gradient(145deg, #4caf50, #388e3c);
+  /* 青色系 */
+  border-color: #009688;
+  box-shadow: 0 2px 5px rgba(0, 121, 107, 0.3);
+  /* 微调标题栏内按钮的样式 */
+  font-size: 0.9em;
+  margin-left: 10px;
+}
+#传送点菜单 .传送菜单按钮-保存:hover {
+  background: linear-gradient(145deg, #66bb6a, #4caf50);
+  border-color: #81c784;
+  box-shadow: 0 4px 12px rgba(0, 121, 107, 0.4);
+}

@@ -1,0 +1,19 @@
+/* -----------优化字体适配------------- */
+body,
+.hud,
+.控制按钮 {
+  font-family: 'HarmonyOS Sans SC', 'MiSans', system-ui, 'color-emoji';
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+@font-face {
+  font-family: 'color-emoji';
+  src:
+    local('Fluent Emoji Color'),
+    url('./FluentEmojiColor.ttf') format('truetype'),
+    local('Apple Color Emoji'),
+    url('./AppleColorEmoji.woff') format('woff'),
+    local('Segoe UI Emoji'),
+    local('Segoe UI Symbol'),
+    local('Noto Color Emoji'),
+    local('Arial');
+}

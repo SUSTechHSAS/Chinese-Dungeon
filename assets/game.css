@@ -55,6 +55,7 @@ body {
 
   opacity: 0.15;
 }
+
 .重铸弹窗,
 #设置窗口,
 #编辑器属性面板,
@@ -66,6 +67,7 @@ body {
   --ui-accent-glow: rgba(76, 175, 80, 0.5);
   --ui-label-color: #aaa;
 }
+
 /* --- 游戏信息弹窗 --- */
 .game-info-overlay {
   position: fixed;
@@ -154,6 +156,7 @@ body {
   margin-left: 10px;
   font-weight: bold;
 }
+
 #种子筛选器按钮 {
   flex-shrink: 0;
   width: 42px;
@@ -313,6 +316,7 @@ body {
 .职业按钮.active .职业图标 {
   transform: rotate(-10deg) scale(1.1);
 }
+
 /*   设置窗口    */
 #设置窗口遮罩 {
   position: fixed;
@@ -441,6 +445,7 @@ body {
 .设置切换按钮:disabled::before {
   background-color: #666;
 }
+
 .热键绑定网格 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -507,6 +512,7 @@ input[type='range']:hover::-webkit-slider-thumb {
 input[type='range']:active::-webkit-slider-thumb {
   box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
 }
+
 /* --- 编辑器与设置窗口UI --- */
 .npc-list-editor {
   margin-top: 15px;
@@ -646,6 +652,7 @@ input[type='range']:active::-webkit-slider-thumb {
   font-size: 16px;
   line-height: 1;
 }
+
 #返回游戏模式选择按钮:hover {
   background: rgba(76, 175, 80, 0.4);
   transform: scale(1.1);
@@ -807,6 +814,7 @@ input[type='range']:active::-webkit-slider-thumb {
   font-size: 0.8rem;
   color: #555;
 }
+
 /* --- 游戏状态控制 --- */
 body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #dungeonCanvas,
 body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .hud,
@@ -869,6 +877,7 @@ body:not(.编辑器游玩模式) #返回编辑器按钮 {
 body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
   display: none !important;
 }
+
 /* --- HUD --- */
 .hud {
   position: absolute;
@@ -1093,6 +1102,7 @@ body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
 .低数值警告 {
   animation: 进度条呼吸 1.5s ease infinite;
 }
+
 /* --- 地图实体 --- */
 .怪物图标 {
   position: absolute;
@@ -1151,6 +1161,7 @@ body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
   background: #f00;
   transition: width 0.3s;
 }
+
 /* --- Control Panel --- */
 .control-pad {
   position: fixed;
@@ -1211,6 +1222,7 @@ body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
   margin-top: -12px;
   z-index: 1;
 }
+
 #背包按钮 {
   /* Backpack Button */
   background: #2196f3;
@@ -1626,6 +1638,7 @@ body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
 .装备槽:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
 body:has(.network-team-recovery-overlay) #联机倒地提示 {
   display: none;
 }
@@ -1879,6 +1892,7 @@ body.death-display-active #death-display-overlay {
     animation: none;
   }
 }
+
 /* --- Staircase (楼梯) --- */
 .楼梯 {
   background-color: #4a4a4a;
@@ -1907,6 +1921,7 @@ body.death-display-active #death-display-overlay {
   content: '';
   display: block;
 }
+
 /* --- Level Transition (楼层过渡遮罩) --- */
 .楼层过渡遮罩 {
   /* Level Transition Overlay */
@@ -1935,6 +1950,7 @@ body.death-display-active #death-display-overlay {
   font-family: 'Arial Black', sans-serif;
   letter-spacing: 4px;
 }
+
 /* --- Notifications (通知) --- */
 .通知容器 {
   /* Notification Container */
@@ -2019,6 +2035,7 @@ body.death-display-active #death-display-overlay {
 .关闭按钮:hover {
   color: #fff;
 }
+
 /* --- Responsive Design --- */
 #小地图容器 {
   position: fixed;
@@ -2052,6 +2069,7 @@ body.death-display-active #death-display-overlay {
 #小地图:hover {
   mix-blend-mode: normal;
 }
+
 #跳过教程按钮 {
   font-size: 0.8em;
   display: block;
@@ -2197,6 +2215,7 @@ body.death-display-active #death-display-overlay {
   opacity: 0.6;
   box-shadow: none !important;
 }
+
 .control-pad-actions {
   position: fixed;
   pointer-events: none;
@@ -2245,6 +2264,7 @@ body.方向键隐藏 .control-pad {
 canvas {
   mix-blend-mode: lighten;
 }
+
 /* 烟花动画 */
 @keyframes 烟花炸裂 {
   0% {
@@ -2424,6 +2444,7 @@ canvas {
     opacity: 0;
   }
 }
+
 /* 日志容器 */
 .日志面板 {
   position: fixed;
@@ -2470,6 +2491,7 @@ canvas {
   background: #4caf50;
   border-radius: 3px;
 }
+
 /* --- NPC-------流浪奸商 --- */
 :where(#交易窗口, .交易窗口) {
   position: fixed;
@@ -2582,6 +2604,7 @@ canvas {
   transform: translateY(0px);
   box-shadow: 0 2px 5px rgba(76, 175, 80, 0.2);
 }
+
 .重铸弹窗.关闭中 {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.9);
@@ -2694,6 +2717,7 @@ canvas {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
 /* --- NPC-------探险家收购 --- */
 :where(#收购窗口, .收购窗口) {
   display: none;
@@ -2994,6 +3018,7 @@ canvas {
     padding: 9px 4px;
   }
 }
+
 /* 附魔系统 */
 .附魔弹窗 {
   font-family: 'color-emoji';
@@ -3301,6 +3326,7 @@ canvas {
     padding: 6px;
   }
 }
+
 .宠物管理窗口 {
   position: fixed;
   left: 50%;
@@ -3807,6 +3833,7 @@ canvas {
     padding: 5px;
   }
 }
+
 /* --- 自定义确认对话框 --- */
 .确认对话框遮罩 {
   position: fixed;
@@ -4001,6 +4028,7 @@ canvas {
     font-size: 0.92rem;
   }
 }
+
 /* -----------设置----------*/
 .设置菜单 {
   position: fixed;
@@ -4057,6 +4085,7 @@ canvas {
     opacity: 0;
   }
 }
+
 /* --- 传送菜单按钮 --- */
 #传送点菜单 {
   position: fixed;
@@ -4148,6 +4177,7 @@ canvas {
   border-color: #81c784;
   box-shadow: 0 4px 12px rgba(0, 121, 107, 0.4);
 }
+
 #图鉴分区选择窗口 {
   position: fixed;
   left: 50%;
@@ -4167,6 +4197,7 @@ canvas {
     opacity 0.3s ease,
     transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
+
 #融合窗口 {
   position: absolute;
   bottom: 100%;
@@ -4392,6 +4423,7 @@ canvas {
     align-self: stretch;
   }
 }
+
 /* -------------地图编辑器------------ */
 #笔刷工具容器 {
   position: fixed;
@@ -4489,6 +4521,7 @@ canvas {
   overflow: hidden;
   z-index: 997;
 }
+
 /*-------------结局界面-----------*/
 #结算界面遮罩 {
   position: fixed;
@@ -4747,6 +4780,7 @@ canvas {
     transform: translateY(0);
   }
 }
+
 /*-----------大地图窗口------------*/
 #扳手工具菜单 {
   position: fixed;
@@ -4959,6 +4993,7 @@ canvas {
   justify-content: space-between;
   margin-top: 15px;
 }
+
 #大地图遮罩 {
   position: fixed;
   top: -5%;
@@ -5065,6 +5100,7 @@ canvas {
   pointer-events: none;
   z-index: 1;
 }
+
 /*-------------命令行风格------------*/
 body.命令行风格 {
   background: #000000;
@@ -5477,6 +5513,7 @@ body.命令行风格 .确认按钮-取消:hover {
   background: #888;
   color: #000;
 }
+
 #编辑器教程遮罩 {
   position: fixed;
   top: 0;
@@ -5530,6 +5567,7 @@ body.命令行风格 .确认按钮-取消:hover {
   padding-top: 15px;
   border-top: 1px solid rgba(76, 175, 80, 0.3);
 }
+
 #等待界面遮罩 {
   position: fixed;
   top: 0;
@@ -5604,6 +5642,7 @@ body.命令行风格 .确认按钮-取消:hover {
     opacity: 0;
   }
 }
+
 /*-------------NPC对话----------*/
 
 .galgame-overlay {
@@ -5697,6 +5736,7 @@ body.命令行风格 .确认按钮-取消:hover {
   border-color: #4caf50;
   outline: none;
 }
+
 /* 编辑器样式优化 */
 .editor-btn-icon {
   background: transparent;
@@ -5735,6 +5775,7 @@ body.命令行风格 .确认按钮-取消:hover {
   color: #90caf9;
   margin-right: 5px;
 }
+
 .浮动文字 {
   position: fixed;
   pointer-events: none;
@@ -5759,6 +5800,7 @@ body.命令行风格 .确认按钮-取消:hover {
     transform: translate(-50%, -150%) scale(1.5);
   }
 }
+
 /* -----------玩家渐进式升级---------*/
 #升级选择遮罩 {
   position: fixed;
@@ -5943,6 +5985,7 @@ body.命令行风格 .确认按钮-取消:hover {
     grid-column: 2 / -1;
   }
 }
+
 /* -----------优化字体适配------------- */
 body,
 .hud,
@@ -5954,11 +5997,12 @@ body,
   font-family: 'color-emoji';
   src:
     local('Fluent Emoji Color'),
-    url('../FluentEmojiColor.ttf') format('truetype'),
+    
     local('Apple Color Emoji'),
-    url('../AppleColorEmoji.woff') format('woff'),
+    
     local('Segoe UI Emoji'),
     local('Segoe UI Symbol'),
     local('Noto Color Emoji'),
     local('Arial');
 }
+

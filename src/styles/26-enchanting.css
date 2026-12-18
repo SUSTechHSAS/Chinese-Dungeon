@@ -1,0 +1,307 @@
+/* 附魔系统 */
+.附魔弹窗 {
+  font-family: 'color-emoji';
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(45deg, #2a0a3a 0%, #1a1a2f 100%);
+  border: 2px solid #634b7d;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 40px #6b2fa070;
+  z-index: 10000;
+  min-width: 400px;
+  max-width: 90vw;
+  backdrop-filter: blur(5px);
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.附魔弹窗.关闭中 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+@keyframes 弹窗浮现 {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.9);
+    /* 初始缩小并偏移 */
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    /* 恢复原大小和位置 */
+  }
+}
+.附魔头 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #4a3560;
+}
+.附魔标题 {
+  color: #c792ea;
+  font-size: 1.4em;
+  text-shadow: 0 0 10px #c792ea80;
+  font-family: '微软雅黑', sans-serif;
+}
+.附魔装备容器 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+.可附魔 {
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  background: #2d1b3c;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid #4a3560;
+}
+.可附魔:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #c792ea80;
+  background: #3a254d;
+}
+.可附魔:hover .物品图标 {
+  animation: 装备浮动 1.5s ease-in-out infinite;
+}
+@keyframes 装备浮动 {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.附魔特效 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.魔幻粒子 {
+  will-change: transform, opacity;
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: hsla(var(--hue), 80%, var(--lightness), 0.8);
+  transition: all 0.3s;
+  animation:
+    粒子脉动 1.2s var(--delay) both,
+    光晕闪烁 1.4s var(--delay) linear infinite;
+}
+@keyframes 粒子脉动 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--target-x), var(--target-y)) scale(0.2);
+  }
+}
+@keyframes 光晕闪烁 {
+  0%,
+  100% {
+    box-shadow: 0 0 15px 3px hsl(var(--hue), 100%, 60%);
+  }
+  50% {
+    box-shadow: 0 0 25px 6px hsl(var(--hue), 100%, 70%);
+  }
+}
+.附魔确认按钮 {
+  background: linear-gradient(145deg, #c792ea, #9c27b0);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1.1em;
+  margin-top: 20px;
+  display: block;
+  width: 100%;
+}
+.附魔确认按钮:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #c792ea80;
+}
+/* 关闭按钮优化 */
+.附魔弹窗 .关闭按钮 {
+  background: none;
+  border: none;
+  color: #c792ea;
+  font-size: 1.8em;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 5px;
+  line-height: 1;
+}
+.附魔弹窗 .关闭按钮:hover {
+  color: #ff4081;
+  transform: rotate(90deg);
+}
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .附魔弹窗 {
+    min-width: 300px;
+    padding: 15px;
+  }
+  .附魔标题 {
+    font-size: 1.2em;
+  }
+  .附魔装备容器 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* 状态提示动画 */
+@keyframes 成功闪光 {
+  0% {
+    background-color: #4caf5050;
+  }
+  50% {
+    background-color: #4caf5020;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.附魔成功 {
+  animation: 成功闪光 1.5s ease-out;
+}
+
+/* The equipment picker is shared by the local workflow and the host-backed view. */
+.附魔弹窗:has(.附魔装备容器) {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 24px));
+  min-width: 0;
+  max-height: calc(100dvh - 24px);
+  box-sizing: border-box;
+  font-family: 'Microsoft YaHei', sans-serif;
+  color: #f6eefc;
+}
+.附魔头 {
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+.附魔标题 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-height: 18vh;
+  overflow-y: auto;
+  font-size: 1.16rem;
+}
+.附魔弹窗 .附魔装备容器 {
+  grid-template-columns: repeat(auto-fit, minmax(min(124px, 100%), 1fr));
+  padding: 4px;
+  margin: 8px -4px;
+  gap: 8px;
+  min-height: 0;
+  color: #d7c8e3;
+  font-size: 0.94rem;
+  overscroll-behavior: contain;
+}
+.附魔装备容器 .可附魔 {
+  transform: none !important;
+  margin: 0 !important;
+  padding: 12px 8px;
+  background: #ffffff08;
+  font: inherit;
+  color: #d1bfdc;
+  text-align: center;
+  min-width: 0;
+}
+.附魔装备容器 .可附魔.active {
+  border-color: #d6a1ff;
+  background: #62357a80;
+  box-shadow: inset 0 0 0 1px #d6a1ff;
+}
+.附魔装备容器 .可附魔.active::after {
+  content: '✓';
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: #e8c6ff;
+}
+.附魔装备容器 .物品名称,
+.报价窗口 .物品名称 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.附魔效果选项,
+.附魔操作 {
+  display: flex;
+  gap: 8px;
+}
+.附魔效果选项 .菜单按钮,
+.附魔操作 .附魔确认按钮 {
+  flex: 1;
+  width: auto;
+  margin: 0;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 4px;
+  border-radius: 7px;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.94rem;
+  transform: none;
+}
+.附魔效果选项 .菜单按钮,
+.附魔操作 .附魔确认按钮:first-child {
+  background: #332340;
+  color: #e0cee9;
+  border: 1px solid #67477c;
+}
+.附魔效果选项 .菜单按钮[aria-pressed='true'] {
+  color: #fff;
+  border-color: #c792ea;
+  background: #55326e;
+}
+.附魔效果选项 .菜单按钮:only-child {
+  background: transparent;
+  color: #e0b8ff;
+  border: none;
+  text-align: left;
+  padding: 0;
+  min-height: 24px;
+  cursor: default;
+}
+.附魔操作 .附魔确认按钮:last-child {
+  background: linear-gradient(120deg, #9550b7, #8134aa);
+}
+.附魔操作 {
+  margin-top: 6px;
+}
+@media (max-height: 420px) {
+  .附魔弹窗:has(.附魔装备容器) {
+    padding: 10px 14px;
+  }
+  .附魔头 {
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+  }
+  .附魔装备容器 .可附魔 {
+    padding: 6px;
+  }
+}

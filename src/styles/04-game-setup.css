@@ -1,0 +1,159 @@
+#种子筛选器按钮 {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 1.5em;
+  font-family: 'color-emoji';
+  border-radius: 6px;
+  border: 1px solid var(--ui-border-color);
+  background-color: var(--ui-bg-color);
+  color: var(--ui-text-color);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#种子筛选器按钮:hover {
+  border-color: #2196f3; /* 蓝色高亮 */
+  box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+}
+#职业选择遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 10005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: none;
+  animation: none;
+}
+#职业选择窗口 {
+  position: absolute;
+  background: linear-gradient(160deg, #1a1a1a 0%, #2a2a2a 100%);
+  border: 1px solid #4caf50;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 0 40px rgba(76, 175, 80, 0.2);
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  color: #e0e0e0;
+  font-family: inherit;
+  opacity: 0; /* 初始状态由 GSAP 控制 */
+  visibility: hidden; /* 初始状态由 GSAP 控制 */
+  transition: none;
+  animation: none;
+}
+.职业选择标题 {
+  font-size: 1.6em;
+  color: #4caf50;
+  text-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+  margin: 0 0 20px 0;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+  text-align: center;
+}
+.职业选择页脚 {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(76, 175, 80, 0.3);
+}
+.种子输入容器 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#游戏种子输入 {
+  flex-grow: 1;
+}
+#每日挑战按钮 {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  font-size: 1.5em;
+  font-family: 'color-emoji';
+  border-radius: 6px;
+  border: 1px solid var(--ui-border-color);
+  background-color: var(--ui-bg-color);
+  color: var(--ui-text-color);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#每日挑战按钮:hover {
+  border-color: var(--ui-accent-color);
+  box-shadow: 0 0 10px var(--ui-accent-glow);
+}
+.职业选项容器 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  overflow-x: auto;
+  padding: 20px 0;
+  margin: 15px -25px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.职业选项容器::-webkit-scrollbar {
+  display: none;
+}
+.职业按钮 {
+  flex: 0 0 140px;
+  padding: 20px 15px;
+  margin: 0 10px;
+  border: 2px solid #555;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-align: center;
+  transform: scale(0.85);
+  opacity: 0.6;
+  scroll-snap-align: center;
+}
+.职业按钮:first-child {
+  margin-left: calc(50% - 80px);
+}
+.职业按钮:last-child {
+  margin-right: calc(50% - 80px);
+}
+.职业按钮:hover {
+  transform: scale(0.9) translateY(-2px);
+}
+.职业按钮.active {
+  background: rgba(76, 175, 80, 0.2);
+  border-color: #4caf50;
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+  color: #fff;
+  opacity: 1;
+}
+.职业按钮 .职业图标 {
+  font-size: 3em;
+  display: block;
+  margin-bottom: 10px;
+  color: white;
+  font-family: 'color-emoji';
+  transition: transform 0.4s ease;
+}
+.职业按钮.active .职业图标 {
+  transform: rotate(-10deg) scale(1.1);
+}

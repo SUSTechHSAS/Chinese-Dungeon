@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=0.1" />
-		<title>Dungeon Game</title>
+		<title>中文地牢 v1536</title>
 		<link rel="stylesheet" href="./assets/game.css">
 	<link rel="icon" href="data:,"></head>
 	<body class="初始化">
@@ -691,6 +691,12 @@
 						<li><strong>《NetHack》:</strong> 道具融合系统</li>
 						<li><strong>《Rogue》:</strong> 程序生成地牢</li>
 					</ul>
+					<h3>更新日志 <span class="info-version-tag">v1536</span></h3>
+					<ul>
+						<li><strong>架构更新:</strong> 游戏拆分为模块化源码，客户端与原生联机服务器共用游戏规则。</li>
+						<li><strong>联机与存档:</strong> 支持独立服务器、同名续玩、手动保存、自动恢复点及存档管理页。</li>
+						<li><strong>部署适配:</strong> 保留原游戏网址；单机与本地地图导入可直接使用，联机请启动配套服务器。</li>
+					</ul>
 					<h3>更新日志 <span class="info-version-tag">v1534</span></h3>
 					<ul>
 						<li><strong>新物品:</strong> <b>防化服</b>。装备后可免疫药水弹爆炸及药水水域的负面效果，但会消耗耐久。</li>
@@ -781,7 +787,8 @@
 				</div>
 			</div>
 		</div>
-		<div id="浮动提示框"></div>
+		
+<div id="浮动提示框"></div>
 		<div id="联机状态指示器" style="position:fixed; bottom:10px; right:10px; z-index:10000; background:rgba(0,0,0,0.5); padding:5px 10px; border-radius:5px; font-size:0.8rem; color:#fff; display:none;">
     <span id="联机状态文本"></span>
     <button id="退出联机状态按钮" type="button" class="按钮" style="display:none; margin-left:8px;">退出联机</button>

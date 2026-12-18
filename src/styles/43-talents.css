@@ -1,0 +1,184 @@
+/* -----------玩家渐进式升级---------*/
+#升级选择遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: clamp(8px, 3vh, 28px) 12px;
+  gap: clamp(6px, 2vh, 24px);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 20000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#升级选择遮罩.显示 {
+  opacity: 1;
+  pointer-events: auto;
+}
+.升级标题 {
+  flex: none;
+  margin: 0;
+  text-align: center;
+  font-size: 2.6rem;
+  color: #ffdc86;
+  letter-spacing: 0;
+  text-shadow: 0 2px 16px #e6a44c54;
+}
+#升级选择遮罩 > [role='status'] {
+  color: #eee6d8;
+  margin: 0;
+  text-align: center;
+}
+.天赋卡片容器 {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 0;
+  padding: 14px 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #988462 #161a1e;
+}
+.天赋卡片 {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 1 226px;
+  min-width: 0;
+  min-height: 276px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 26px 18px 18px;
+  font: inherit;
+  text-align: center;
+  color: #ede7da;
+  background: linear-gradient(158deg, #30363a, #171b20);
+  border: 1px solid #66645f;
+  border-radius: 14px;
+  box-shadow: 0 5px 12px #0005;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease;
+}
+.天赋卡片 > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.天赋卡片:enabled:hover,
+.天赋卡片:focus-visible,
+.天赋卡片[aria-pressed='true'] {
+  border-color: #ffdc86;
+  background: linear-gradient(158deg, #40392b, #1e2122);
+  transform: translateY(-4px);
+}
+.天赋卡片:focus-visible {
+  outline: 2px solid #ffdc86;
+  outline-offset: 3px;
+}
+.天赋卡片:disabled {
+  cursor: default;
+}
+.天赋卡片:disabled[aria-pressed='false'] {
+  opacity: 0.68;
+}
+.天赋卡片[aria-pressed='true']::after {
+  content: '✓ 已选';
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  color: #ffdc86;
+  font-size: 0.8rem;
+}
+.天赋图标 {
+  font-size: 3rem;
+  line-height: 1.2;
+}
+.天赋名称 {
+  font-size: 1.18rem;
+  font-weight: bold;
+}
+.天赋描述 {
+  color: #d1d4d4;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  flex-grow: 1;
+}
+.天赋稀有度 {
+  font-size: 0.82rem;
+  padding: 3px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.稀有度-普通 {
+  color: #ccc;
+  border: 1px solid #555;
+}
+.稀有度-稀有 {
+  color: #4caf50;
+  border: 1px solid #4caf50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
+.稀有度-史诗 {
+  color: #b388ff;
+  border: 1px solid #b388ff;
+  box-shadow: 0 0 8px rgba(179, 136, 255, 0.4);
+}
+.稀有度-传说 {
+  color: #ffd700;
+  border: 1px solid #ffd700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+
+@media (max-width: 780px), (max-height: 480px) {
+  .升级标题 {
+    font-size: 1.45rem;
+  }
+  .天赋卡片容器 {
+    gap: 10px;
+    padding: 8px 6px;
+  }
+  .天赋卡片 {
+    flex: 0 1 520px;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    text-align: left;
+    gap: 6px 10px;
+    min-height: 92px;
+    padding: 12px;
+  }
+  .天赋图标 {
+    grid-row: 1 / 3;
+    font-size: 2rem;
+    text-align: center;
+  }
+  .天赋名称 {
+    font-size: 1rem;
+  }
+  .天赋描述 {
+    grid-column: 2 / -1;
+    font-size: 0.88rem;
+  }
+  .天赋稀有度 {
+    grid-area: 1 / 3;
+    padding: 2px 8px;
+  }
+  .天赋卡片[aria-pressed='true']::after {
+    position: static;
+    grid-column: 2 / -1;
+  }
+}

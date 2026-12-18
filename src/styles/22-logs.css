@@ -1,0 +1,46 @@
+/* 日志容器 */
+.日志面板 {
+  position: fixed;
+  right: 20px;
+  bottom: -600px;
+  width: 250px;
+  height: 200px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 8px;
+  padding: 12px;
+  transition: bottom 0.3s ease;
+  color: #c0c0c0;
+  display: flex;
+  flex-direction: column;
+}
+.日志内容 {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 0.9em;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: #4caf50 #2a2a2a;
+}
+.日志面板.可见 {
+  bottom: 135px;
+}
+.日志内容 .成功 {
+  color: green;
+}
+.日志内容 .错误 {
+  color: red;
+}
+.日志内容 .警告 {
+  color: yellow;
+}
+/* 滚动条样式 */
+.日志内容::-webkit-scrollbar {
+  width: 6px;
+}
+.日志内容::-webkit-scrollbar-track {
+  background: #2a2a2a;
+}
+.日志内容::-webkit-scrollbar-thumb {
+  background: #4caf50;
+  border-radius: 3px;
+}

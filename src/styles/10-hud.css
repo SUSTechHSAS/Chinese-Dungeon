@@ -1,0 +1,224 @@
+/* --- HUD --- */
+.hud {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  color: white;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 12px;
+  border-radius: 8px;
+  font-family: Arial;
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  min-width: 180px;
+  flex-direction: column;
+}
+.hud.可见 {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hud-bonuses {
+  max-width: min(280px, calc(100vw - 48px));
+  max-height: 160px;
+  overflow-y: auto;
+  border-top: 1px solid #ffffff33;
+  padding-top: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  color: #cfd8dc;
+}
+.hud-bonus + .hud-bonus {
+  margin-top: 4px;
+}
+.hud-bonus.profession {
+  color: #b6d8ff;
+}
+.hud-bonus.blessing {
+  color: #bbdfab;
+}
+.hud-bonus.curse {
+  color: #ffc4a1;
+}
+@media (max-height: 640px) {
+  .hud-bonuses {
+    max-height: 96px;
+  }
+}
+/* 调整触发按钮样式 */
+#hudToggle {
+  width: 6vmin;
+  height: 6vmin;
+  font-size: 3vmin;
+  background: #2196f3;
+  position: absolute;
+  left: 48%;
+  transform: translateX(-50%);
+  bottom: 120%;
+  z-index: 1000;
+}
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  /* 增加条目间距 */
+}
+.hud-icon {
+  font-family: 'color-emoji';
+  font-size: 1.2em;
+  width: 24px;
+  text-align: center;
+}
+.hud-bar-container {
+  position: relative;
+  flex-grow: 1;
+  height: 14px;
+  margin-top: 4px;
+  /* 进度条与图标间距 */
+  height: 18px;
+  /* 增大容器高度 */
+}
+.health-bar {
+  background: linear-gradient(to right, #ff4444, #ff7676);
+}
+.power-bar {
+  background: linear-gradient(to right, #1554db, #2c73f7);
+}
+.hud-label {
+  color: #4caf50;
+  font-size: 0.9em;
+}
+.怪物数量警告 {
+  color: #ff4444;
+}
+.界面文本行 {
+  color: #4caf50;
+  font-size: 0.9em;
+  display: flex;
+  justify-content: space-between;
+}
+#队伍面板 .队伍开关 {
+  display: none;
+}
+#队伍列表 {
+  max-height: min(42vh, 380px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#队伍面板 .队伍成员 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 6px;
+}
+#队伍面板 .队伍成员 > div {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+}
+#队伍面板 .队伍成员 > button {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+@media (max-width: 600px) {
+  #队伍面板 {
+    min-width: 0 !important;
+    top: 3px !important;
+    padding: 0 !important;
+    background: rgba(0, 0, 0, 0.9) !important;
+  }
+  #队伍面板 .队伍开关 {
+    display: block;
+    margin-left: auto;
+    padding: 0 10px;
+    min-height: 34px;
+    border: 0;
+    color: #fff;
+    background: transparent;
+    pointer-events: auto;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .队伍开关::after {
+    content: ' ▾';
+  }
+  .队伍开关[aria-expanded="true"]::after {
+    content: ' ▴';
+  }
+  .队伍开关[aria-expanded="false"] + #队伍列表 {
+    display: none;
+  }
+  #队伍列表 {
+    width: min(200px, 54vw);
+    max-height: min(48vw, 32vh);
+    padding: 0 8px 4px;
+    pointer-events: auto;
+  }
+  .hud {
+    min-width: 0;
+    width: min(154px, 40vw);
+    max-height: min(38vw, 30vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    font-size: 13px;
+  }
+  .hud .hud-item {
+    flex: none;
+    margin-bottom: 3px;
+    gap: 4px;
+  }
+  .hud .hud-bonuses {
+    flex: none;
+    max-height: none;
+  }
+  #联机状态指示器 {
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+    right: calc(13vmin + 36px) !important;
+    padding: 3px 5px !important;
+    text-align: center;
+  }
+  #联机状态文本 {
+    display: block;
+  }
+  #退出联机状态按钮 {
+    margin: 2px 0 0 !important;
+  }
+}
+.进度条标签 {
+  position: absolute;
+  left: 4px;
+  /* 改为左侧定位 */
+  white-space: nowrap;
+  bottom: 1px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.75em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  /* 确保文字在上层 */
+}
+.hud-bar {
+  position: relative;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+@keyframes 进度条呼吸 {
+  0% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.9;
+  }
+}
+.低数值警告 {
+  animation: 进度条呼吸 1.5s ease infinite;
+}

@@ -1,0 +1,179 @@
+/* 烟花动画 */
+@keyframes 烟花炸裂 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--tx) * 100px), calc(var(--ty) * 100px)) scale(0);
+    opacity: 0;
+  }
+}
+.烟花粒子 {
+  font-family: 'color-emoji';
+  position: fixed;
+  z-index: 99999;
+  font-size: 1.2em;
+  animation: 烟花炸裂 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  pointer-events: none;
+}
+.收集特效 {
+  font-family: 'color-emoji';
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3em;
+  z-index: 99998;
+  animation: 收集脉冲 1.1s ease-out forwards;
+  text-shadow: none;
+  pointer-events: none;
+  contain: paint;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.收集特效-滤镜 {
+  font-family: 'color-emoji';
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3em;
+  z-index: 99998;
+  animation: 收集脉冲-滤镜 1.1s ease-out forwards;
+  filter: drop-shadow(0 0 10px var(--辉光颜色));
+  pointer-events: none;
+  contain: paint;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+}
+@keyframes 收集脉冲 {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: var(--收集亮度, 1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+/* Each shadow keeps its own pulse. CSS blur uses half the text-shadow blur radius.
+   Inherit the icon's clock so prediction, confirmation and recycling stay in phase. */
+.收集特效::before,
+.收集特效::after {
+  content: attr(data-glow-glyph);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: transparent;
+  text-shadow: 0 0 0 var(--辉光颜色);
+  will-change: filter, opacity;
+  animation: inherit;
+  animation-name: 收集内辉光;
+}
+.收集特效::after {
+  z-index: -2;
+  animation-name: 收集外辉光;
+}
+@keyframes 收集内辉光 {
+  0%,
+  100% {
+    filter: blur(5px);
+  }
+  50% {
+    filter: blur(15px);
+  }
+}
+@keyframes 收集外辉光 {
+  0% {
+    filter: blur(0px);
+    opacity: 0;
+  }
+  50% {
+    filter: blur(20px);
+    opacity: 1;
+  }
+  100% {
+    filter: blur(10px);
+    opacity: 1;
+  }
+}
+@keyframes 收集脉冲-滤镜 {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: var(--收集亮度, 1);
+    filter: drop-shadow(0 0 30px var(--辉光颜色)) drop-shadow(0 0 40px var(--辉光颜色));
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+    filter: drop-shadow(0 0 10px var(--辉光颜色)) drop-shadow(0 0 20px var(--辉光颜色));
+  }
+}
+/*卷轴类待点击动画*/
+.卷轴闪烁 {
+  animation: 卷轴脉冲 0.8s ease-in-out infinite;
+  position: relative;
+}
+@keyframes 卷轴脉冲 {
+  0% {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    background: rgba(255, 215, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    background: rgba(255, 215, 0, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    background: rgba(255, 215, 0, 0.1);
+  }
+}
+.卷轴闪烁::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 8px;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 215, 0, 0.3) 0%,
+    rgba(255, 215, 0, 0.1) 50%,
+    rgba(255, 215, 0, 0.3) 100%
+  );
+  z-index: -1;
+  animation: 光晕扩散 1.2s infinite;
+}
+@keyframes 光晕扩散 {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes 爆炸闪烁 {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="背包弹窗">
+			<div id="融合窗口" style="display: none">
+				<div class="弹窗头部">
+					<h3>物品融合</h3>
+				</div>
+				<div class="融合区域">
+					<div class="融合区格子" id="融合区格子1"></div>
+					<div class="融合区格子" id="融合区格子2"></div>
+					<div class="融合区格子" id="融合区格子3"></div>
+					<div class="融合区格子" id="融合区格子4"></div>
+				</div>
+				<div class="融合箭头">➡️</div>
+				<div class="融合输出格子" id="融合输出格子"></div>
+			</div>
+			<div class="弹窗头部">
+				<h3>
+					背包 (容量：<span id="当前容量">0</span>/<span id="最大容量"
+						>12</span>)
+				</h3>
+				<button id="背包整理按钮" title="整理背包" class="关闭按钮" style="margin-right: auto; margin-left: 10px; font-size: 1em; display: flex; align-items: center; gap: 5px;">
+					<span class="整理图标">🔀</span>
+					<span class="整理文本" style="display: none;">整理</span>
+				</button>
+				<button onclick="切换背包显示()" class="关闭按钮">×</button>
+			</div>
+			<div id="背包搜索栏" style="display:none; padding: 5px 8px;">
+				<input id="背包搜索输入" type="text" placeholder="搜索物品..." style="
+					width: 100%;
+					padding: 8px 12px;
+					border: 1px solid #4a4a4a;
+					border-radius: 6px;
+					background: rgba(0, 0, 0, 0.6);
+					color: #e0e0e0;
+					font-size: 0.9em;
+					outline: none;
+					box-sizing: border-box;
+					transition: border-color 0.2s;
+				" onfocus="this.style.borderColor='#4caf50'" onblur="this.style.borderColor='#4a4a4a'">
+			</div>
+			<div id="背包物品栏" class="物品容器"></div>
+		</div>
+		

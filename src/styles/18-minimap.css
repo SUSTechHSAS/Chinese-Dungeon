@@ -1,0 +1,33 @@
+/* --- Responsive Design --- */
+#小地图容器 {
+  position: fixed;
+  bottom: 160px;
+  right: 20px;
+  mix-blend-mode: lighten;
+  transition: opacity 0.3s ease;
+}
+#小地图容器:hover {
+  mix-blend-mode: normal;
+}
+@media (min-width: 769px) {
+  #小地图容器 {
+    position: fixed;
+    bottom: 13vmin;
+    right: 20px;
+    transform: none;
+  }
+}
+/*------小地图-------*/
+#小地图 {
+  position: relative;
+  right: 10px;
+  border: 2px solid #4caf50;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  image-rendering: pixelated;
+}
+#小地图:hover {
+  mix-blend-mode: normal;
+}

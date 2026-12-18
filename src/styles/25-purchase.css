@@ -1,0 +1,300 @@
+/* --- NPC-------探险家收购 --- */
+:where(#收购窗口, .收购窗口) {
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 700px;
+  background: linear-gradient(145deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.98));
+  border: 2px solid #ff9800;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7);
+  color: #e0e0e0;
+  z-index: 1001;
+  backdrop-filter: blur(5px);
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-direction: column;
+  max-height: 85vh;
+}
+:where(#收购窗口, .收购窗口).关闭中 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+:where(#收购窗口, .收购窗口) .窗口标题 {
+  color: #ff9800;
+  border-bottom: 1px solid rgba(255, 152, 0, 0.3);
+  text-shadow: 0 0 5px rgba(255, 152, 0, 0.4);
+  padding: 15px 20px;
+  font-size: 1.3em;
+  text-align: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.收购内容 {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+  padding: 15px;
+  gap: 15px;
+}
+.收购物品列表,
+.玩家背包预览 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+.收购物品列表 h4,
+.玩家背包预览 h4 {
+  margin-bottom: 10px;
+  text-align: center;
+  color: #ffcc80;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(255, 152, 0, 0.2);
+}
+#收购需求列表,
+#玩家可售列表 {
+  align-content: start;
+  padding: 10px 5px;
+  overflow-y: auto;
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.收购需求条目,
+.玩家可售条目 {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.玩家可售条目 {
+  cursor: pointer;
+}
+.收购需求条目 .需求图标,
+.玩家可售条目 .物品图标 {
+  font-size: 1.8em;
+  display: block;
+  margin-bottom: 5px;
+  font-family: 'color-emoji';
+}
+.玩家可售条目 .物品图标 {
+  text-shadow: 0 0 5px currentColor;
+}
+.收购需求条目 .需求名称,
+.玩家可售条目 .物品名称 {
+  font-size: 0.85em;
+  display: block;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.收购需求条目 .需求价格,
+.玩家可售条目 .出售价格 {
+  font-size: 0.9em;
+  color: #ffd700;
+  font-weight: bold;
+  display: block;
+}
+.玩家可售条目:hover {
+  border-color: #ff9800;
+  background: rgba(255, 152, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(255, 152, 0, 0.2);
+}
+:where(#收购窗口, .收购窗口) .交易底部 {
+  border-top: 1px solid rgba(255, 152, 0, 0.3);
+}
+:where(#收购窗口, .收购窗口) .玩家金币 {
+  color: #ffd700;
+  font-weight: bold;
+}
+:where(#收购窗口, .收购窗口) .按钮 {
+  padding: 8px 20px;
+  font-size: 1em;
+  border: 2px solid #ff9800;
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgba(255, 152, 0, 0.4), rgba(245, 124, 0, 0.3));
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+:where(#收购窗口, .收购窗口) .按钮:hover {
+  background: linear-gradient(145deg, rgba(255, 152, 0, 0.6), rgba(245, 124, 0, 0.5));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+  border-color: #ffb74d;
+}
+:where(#收购窗口, .收购窗口) .按钮:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 5px rgba(255, 152, 0, 0.2);
+}
+
+.报价窗口 {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(86vh, calc(100dvh - 24px));
+  font-family: 'Microsoft YaHei', sans-serif;
+  background-color: #1b1e20;
+  overflow: hidden;
+}
+.报价窗口 .库存列表 {
+  min-height: 0;
+  overscroll-behavior: contain;
+  grid-auto-rows: max-content;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px;
+}
+.报价窗口 :is(.窗口标题, .重铸弹窗-header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  font-size: 1.16rem;
+}
+.报价窗口 :is(.窗口标题, .重铸弹窗-header) small {
+  color: #c9cfcc;
+  font-size: 0.84rem;
+  font-weight: normal;
+  flex: none;
+  text-shadow: none;
+}
+.报价窗口 :is(.network-shop-offer, .network-repair-offer) {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.报价窗口 .交易物品条目 {
+  text-align: left;
+}
+.报价窗口 .物品头 {
+  gap: 10px;
+}
+.报价窗口 .物品头 span:first-child {
+  font-size: 1.5em;
+}
+.报价窗口 .物品价格 {
+  margin-left: auto;
+}
+.报价窗口 .交易底部 {
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+}
+.报价提示:not(:empty) {
+  color: #ffcc80;
+  padding: 8px 16px;
+}
+.报价窗口 .玩家金币 {
+  margin-right: auto;
+  font-size: 0.94rem;
+}
+.报价窗口.收购窗口 .库存列表 {
+  grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+  gap: 8px;
+  padding: 4px;
+}
+.报价窗口 .收购内容 {
+  min-height: 0;
+  padding: 12px;
+  gap: 8px;
+}
+.报价窗口 :is(.收购物品列表, .玩家背包预览) {
+  min-width: 0;
+  padding: 6px;
+}
+.报价窗口 :is(.收购物品列表, .玩家背包预览) h4 {
+  margin: 2px 0 8px;
+  font-size: 0.88rem;
+}
+.报价窗口 .需求名称,
+.报价窗口 .玩家可售条目 .物品名称 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.报价窗口.重铸弹窗 {
+  background: #1c2022;
+  padding: 16px;
+}
+.报价窗口.重铸弹窗 .交易底部 {
+  padding: 12px 0 0;
+  background: transparent;
+  border-color: #454c4d;
+}
+.报价窗口.重铸弹窗 .交易底部 button {
+  width: auto;
+  margin: 0;
+  min-width: 0;
+  border: 1px solid #586063;
+  color: #eee;
+  background: #303638;
+  font: inherit;
+  font-size: 0.92rem;
+  border-radius: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.报价窗口.重铸弹窗 .交易底部 .network-repair-confirm {
+  background: #326743;
+  border-color: #52835e;
+}
+.报价窗口 .重铸弹窗-items,
+#repairableItemsContainer {
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 2px 12px;
+}
+.重铸物品.network-repair-offer {
+  text-align: center;
+  background: #ffffff08;
+}
+.重铸物品.network-repair-offer.selected,
+#repairableItemsContainer .重铸物品.selected {
+  background: #273f32;
+  border-color: #7fc48f;
+  transform: none;
+}
+.报价窗口 .重铸台耐久标签 {
+  color: #b9c4ca;
+  margin: 6px 0;
+}
+@media (max-width: 460px), (max-height: 460px) {
+  .报价窗口 {
+    max-height: calc(100dvh - 16px);
+  }
+  .报价窗口 :is(.窗口标题, .重铸弹窗-header) {
+    padding: 10px;
+    font-size: 1rem;
+  }
+  .报价窗口 .交易底部 {
+    padding: 10px;
+  }
+  .报价窗口.重铸弹窗 .玩家金币 {
+    width: 100%;
+  }
+  .报价窗口.重铸弹窗 .交易底部 button {
+    flex: 1;
+    font-size: 0.86rem;
+    padding: 9px 4px;
+  }
+}

@@ -1,0 +1,28 @@
+<div id="种子筛选器遮罩" class="重铸遮罩" style="display: none; z-index: 10007;">
+			<div id="种子筛选器窗口" class="重铸弹窗">
+				<div class="重铸弹窗-header">
+					<h3>种子筛选器</h3>
+					<button class="关闭按钮" id="关闭筛选器按钮">×</button>
+				</div>
+				<div class="重铸弹窗-items" style="display: flex; flex-direction: column; gap: 15px; padding: 15px;">
+					<div class="设置项目">
+						<label for="sifter-level-input">地牢层数</label>
+						<input type="number" id="sifter-level-input" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="sifter-room-id-input">房间 ID</label>
+						<input type="number" id="sifter-room-id-input" value="1" min="1">
+					</div>
+					<div class="设置项目">
+						<label for="sifter-item-select">寻找物品</label>
+						<select id="sifter-item-select"></select>
+					</div>
+					<p id="sifter-status" style="text-align: center; color: #aaa; min-height: 2em; margin-top: 10px;"></p>
+				</div>
+				<div class="交易底部" style="justify-content: center;">
+					<button id="开始筛选按钮" class="菜单按钮" style="min-width: 150px;">开始筛选</button>
+					<button id="取消筛选按钮" class="菜单按钮" style="min-width: 150px; display: none; background: #c62828;">取消</button>
+				</div>
+			</div>
+		</div>
+		

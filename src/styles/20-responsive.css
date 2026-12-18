@@ -1,0 +1,48 @@
+.control-pad-actions {
+  position: fixed;
+  pointer-events: none;
+  left: 9vw;
+  bottom: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.settings-container {
+  position: fixed;
+  right: 23px;
+  bottom: 80px;
+  display: flex;
+}
+@media (min-width: 769px) {
+  .control-pad {
+    bottom: 40px;
+  }
+  .control-pad-actions {
+    right: 2vw;
+    left: auto;
+    top: 42%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .settings-container {
+    right: 2vw;
+    left: auto;
+
+    bottom: 5px;
+  }
+  body:not(.手机模式启用) .control-pad,
+  body:not(.手机模式启用) .control-pad-actions,
+  body:not(.手机模式启用) .settings-container {
+    display: none;
+  }
+}
+body.手机模式启用 .control-pad,
+body.手机模式启用 .control-pad-actions,
+body.手机模式启用 .settings-container {
+  display: flex;
+}
+body.方向键隐藏 .control-pad {
+  display: none !important;
+}
+canvas {
+  mix-blend-mode: lighten;
+}

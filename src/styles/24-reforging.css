@@ -1,0 +1,112 @@
+.重铸弹窗.关闭中 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+.重铸弹窗 {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1ae6;
+  border: 2px solid #4a4a4a;
+  border-radius: 12px;
+  padding: 20px;
+  width: 80vmin;
+  max-width: 600px;
+  color: #e0e0e0;
+  z-index: 10000;
+  box-shadow: 0 0 30px #00000080;
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.重铸弹窗-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+}
+.重铸弹窗-column {
+  flex: 1;
+  padding: 10px;
+}
+.重铸弹窗-items {
+  display: grid;
+  grid-template-rows: repeat(auto-fill, minmax(85px, 1fr));
+  max-height: 50vh;
+  overflow-y: scroll;
+  gap: 10px;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+#传送点列表容器 {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.重铸物品 {
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  transform-origin: center;
+  position: relative;
+}
+.重铸物品.selected {
+  border-color: #4caf50;
+  background: #2b2b2b;
+  transform: scale(1.1);
+  z-index: 1;
+}
+.重铸台耐久标签 {
+  font-size: 0.8em;
+  color: #888;
+}
+.重铸物品:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+.重铸遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+}
+#repairCost {
+  font-family: 'Arial Black';
+  text-shadow: 0 0 5px currentColor;
+  transition: color 0.3s ease;
+} /* 强化标识 */
+.重铸台强化标识 {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  color: #ffd700;
+  font-size: 0.8em;
+  text-shadow: 0 0 3px #ffd700;
+}
+
+/* The small lobby footer must not inherit the main menu's oversized buttons. */
+#联机设置窗口 .交易底部 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  padding: 12px 0 0;
+}
+#联机设置窗口 .交易底部 .菜单按钮 {
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #联机设置窗口 .交易底部 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

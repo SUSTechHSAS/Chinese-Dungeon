@@ -1,0 +1,13 @@
+{
+  "format": "chinese-dungeon-node-license-provenance",
+  "version": 1,
+  "nodeVersion": "v26.3.0",
+  "officialSourceURL": "https://raw.githubusercontent.com/nodejs/node/v26.3.0/LICENSE",
+  "retrievedAt": "2026-11-16T04:10:07.813Z",
+  "route": "Tavily extract text; switched after Firecrawl CLI rejected its documented rawHtml format",
+  "requestId": "2b0785bf-1942-47ac-8c37-e1c8cf963c91",
+  "contentKind": "complete extracted plain-text licensing terms from the versioned official Node repository",
+  "formatting": "web extraction may normalize layout and repository-link text; raw upstream byte identity is not asserted",
+  "runtimeDownloaded": false,
+  "projectUploadedOrPublished": false
+}

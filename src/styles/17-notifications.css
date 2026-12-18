@@ -1,0 +1,84 @@
+/* --- Notifications (通知) --- */
+.通知容器 {
+  /* Notification Container */
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: Arial, '微软雅黑';
+}
+.通知条目 {
+  /* Notification Item */
+  background: rgba(40, 40, 40, 0.95);
+  color: #e0e0e0;
+  padding: 12px 24px;
+  border-radius: 6px;
+  min-width: 280px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-left: 4px solid;
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: 通知入场 0.3s ease-out forwards;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s linear;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(5px);
+}
+.通知条目.离场 {
+  /* Leaving Notification */
+  animation: 通知离场 0.3s ease-in forwards;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s linear;
+}
+@keyframes 通知入场 {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes 通知离场 {
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+.通知条目.成功 {
+  border-color: #4caf50;
+}
+.通知条目.警告 {
+  border-color: #ff9800;
+}
+.通知条目.错误 {
+  border-color: #f44336;
+}
+.通知条目.信息 {
+  border-color: #2196f3;
+}
+.通知图标 {
+  font-family: 'color-emoji';
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.关闭按钮 {
+  font-family: 'color-emoji';
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  margin-left: auto;
+  padding-left: 20px;
+  transition: color 0.2s;
+}
+.关闭按钮:hover {
+  color: #fff;
+}

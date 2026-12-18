@@ -1,0 +1,99 @@
+<div id="全局设置窗口" class="重铸弹窗" style="max-width: 500px; max-height: 80vh; overflow-y: scroll; display: none;">
+			<div class="重铸弹窗-header">
+				<h3>全局/地图设置</h3>
+				<button class="关闭按钮" id="关闭全局设置按钮">×</button>
+			</div>
+			<div id="全局设置内容" class="重铸弹窗-items" style="display: flex; flex-direction: column; gap: 15px; padding: 15px;">
+				<h4 style="margin-bottom: -5px; border-bottom: 1px solid #444; padding-bottom: 5px;">地图操作</h4>
+				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+					<button id="编辑器保存按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">导出地图</button>
+					<button id="编辑器加载按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">导入地图</button>
+					<button id="编辑器设置起点按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">设置起点</button>
+					<button id="编辑器模板按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">生成地牢模板</button>
+					<button id="编辑器洞穴模板按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">生成洞穴模板</button>
+					<button id="编辑器迷宫模板按钮" class="菜单按钮" style="padding: 8px 15px; font-size: 0.9em; margin:0; min-width:0px;">生成迷宫模板</button>
+				</div>
+				<h4 style="margin-top: 15px; border-bottom: 1px solid #444; padding-top: 10px;">初始状态</h4>
+				<div style="display: flex; gap: 10px; flex-direction: column;">
+					<div class="设置项目">
+						<label for="设置_初始生命值">初始生命值</label>
+						<input type="number" id="设置_初始生命值" value="100" min="1">
+					</div>
+					<div class="设置项目">
+						<label for="设置_初始能量值">初始能量值</label>
+						<input type="number" id="设置_初始能量值" value="100" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_初始背包容量">初始背包容量</label>
+						<input type="number" id="设置_初始背包容量" value="12" min="1" max="24">
+					</div>
+					<div class="设置项目">
+						<label for="设置_初始移动步数">初始移动步数</label>
+						<input type="number" id="设置_初始移动步数" value="1" min="1">
+					</div>
+					<div class="设置项目">
+						<label for="设置_初始攻击加成">初始攻击加成</label>
+						<input type="number" id="设置_初始攻击加成" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_初始防御加成">初始防御加成</label>
+						<input type="number" id="设置_初始防御加成" value="0" min="0">
+					</div>
+				</div>
+				<h4 style="margin-top: 15px; border-bottom: 1px solid #444; padding-top: 10px;">胜利/失败条件 (0为不限制)</h4>
+				<div style="display: flex; flex-direction: column; gap: 10px;">
+					<div class="设置项目">
+						<label for="设置_回合数限制">回合数限制</label>
+						<input type="number" id="设置_回合数限制" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_伤害限制">总受伤限制</label>
+						<input type="number" id="设置_伤害限制" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_生命下限">最低生命值</label>
+						<input type="number" id="设置_生命下限" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_死亡次数限制">死亡次数限制</label>
+						<input type="number" id="设置_死亡次数限制" value="0" min="0">
+					</div>
+					<div class="设置项目">
+						<label for="设置_清除所有怪物">清除所有怪物</label>
+						<input type="checkbox" id="设置_清除所有怪物">
+					</div>
+				</div>
+				<h4 style="margin-top: 15px; border-bottom: 1px solid #444; padding-top: 10px;">编辑器设置</h4>
+				<div class="设置项目">
+					<label for="设置_禁用传送菜单">禁用传送菜单</label>
+					<input type="checkbox" id="设置_禁用传送菜单">
+				</div>
+				<div class="设置项目">
+					<label for="设置_禁用休息">禁用休息</label>
+					<input type="checkbox" id="设置_禁用休息">
+				</div>
+				<div class="设置项目">
+					<label for="设置_禁用大地图">禁用大地图</label>
+					<input type="checkbox" id="设置_禁用大地图">
+				</div>
+				<div class="设置项目">
+					<label for="设置_相机视野大小">视野大小 (仅单次生效)</label>
+					<input type="number" id="设置_相机视野大小" value="15" min="5" max="50">
+				</div>
+				<div class="设置项目">
+					<label for="设置_诡魅天气怪物层级">诡魅天气怪物层级</label>
+					<input type="number" id="设置_诡魅天气怪物层级" value="1" min="0">
+				</div>
+				<div class="设置项目">
+					<label for="设置_奖励物品层级">奖励物品层级</label>
+					<input type="number" id="设置_奖励物品层级" value="1" min="0">
+				</div>
+				<h4 style="grid-column: 1 / -1; margin-top: 15px; border-bottom: 1px solid #444; padding-top: 10px;">全局天气</h4>
+				<div id="天气选择容器" class="天气选择容器">
+				</div>
+			</div>
+			<div style="display: flex; justify-content: flex-end; padding: 10px;">
+				<button id="保存全局设置按钮" class="菜单按钮" style="min-width: 100px; padding: 8px 15px; font-size: 0.9em;">应用</button>
+			</div>
+		</div>
+		

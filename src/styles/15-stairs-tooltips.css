@@ -1,0 +1,28 @@
+/* --- Staircase (楼梯) --- */
+.楼梯 {
+  background-color: #4a4a4a;
+  font-size: 1.5em;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+/* --- Tooltip (浮动提示框) --- */
+#浮动提示框 {
+  /* Tooltip */
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 10px;
+  border-radius: 6px;
+  font-family: Arial;
+  font-size: 12px;
+  max-width: 200px;
+  pointer-events: none;
+  z-index: 1002;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  display: none;
+  line-height: 1.4;
+}
+#浮动提示框 br {
+  margin: 4px 0;
+  content: '';
+  display: block;
+}

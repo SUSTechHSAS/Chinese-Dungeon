@@ -1,0 +1,128 @@
+<div id="设置窗口遮罩" style="display: none;">
+			<div id="设置窗口">
+				<div class="设置标题行">
+					<h2 class="设置标题">游戏设置</h2>
+					<button id="关闭设置窗口按钮" class="关闭按钮">×</button>
+				</div>
+				<div class="设置内容">
+					<div class="设置分区">
+						<h3>热键绑定</h3>
+						<div id="热键绑定容器" class="热键绑定网格">
+						</div>
+					</div>
+					<div class="设置分区">
+						<h3>操控</h3>
+						<div class="设置行">
+							<label for="方向键大小滑块" class="设置标签">方向键大小</label>
+							<input type="range" id="方向键大小滑块" min="8" max="20" value="13">
+							<span id="方向键大小值">13vmin</span>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">显示方向键</label>
+							<button id="显示方向键切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">禁用点击寻路</label>
+							<button id="禁用点击寻路切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">打断自动移动</label>
+							<button id="设置_自动移动可打断" class="设置切换按钮 active"></button>
+						</div>
+						<div class="设置行">
+							<label for="移动速度滑块" class="设置标签">长按触发速度</label>
+							<input type="range" id="移动速度滑块" min="0" max="200" value="100" step="5">
+							<span id="移动速度值">100ms</span>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">强制手机模式</label>
+							<button id="手机模式切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">玩家受伤时击退</label>
+							<button id="受伤击退切换" class="设置切换按钮"></button>
+						</div>
+					</div>
+					<div class="设置分区">
+						<h3>显示</h3>
+						<div class="设置行">
+							
+							<label for="emoji样式选择" class="设置标签">Emoji 风格</label>
+							<select id="emoji样式选择" style="background-color: var(--ui-bg-color); border: 1px solid var(--ui-border-color); color: var(--ui-text-color); padding: 10px 12px; border-radius: 6px; font-family: inherit; font-size: 1em; width: 50%; box-sizing: border-box; transition: all 0.2s ease-in-out; -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23cccccc' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;">
+								<option value="local">本地字体</option>
+								<option value="microsoft-3D-fluent">微软 3D</option>
+								<option value="google">谷歌</option>
+								<option value="apple">苹果</option>
+								<option value="samsung">三星</option>
+								<option value="microsoft">微软 2D</option>
+								<option value="whatsapp">WhatsApp</option>
+								<option value="twitter">推特</option>
+								<option value="facebook">脸书</option>
+								<option value="huawei">华为</option>
+								<option value="joypixels">JoyPixels</option>
+								<option value="lg">LG</option>
+								<option value="telegram">Telegram</option>
+								<option value="microsoft-teams">Microsoft Teams</option>
+								<option value="skype">Skype</option>
+								<option value="twitter-emoji-stickers">Twitter Stickers</option>
+								<option value="serenityos">SerenityOS</option>
+								<option value="toss-face">Toss Face</option>
+								<option value="sony">索尼</option>
+								<option value="noto-emoji">Noto Emoji</option>
+								<option value="openmoji">OpenMoji</option>
+								<option value="icons8">Icons8</option>
+								<option value="emojidex">Emojidex</option>
+								<option value="messenger">Messenger</option>
+								<option value="htc">HTC</option>
+								<option value="softbank">Softbank</option>
+								<option value="docomo">Docomo</option>
+								<option value="au-kddi">au by KDDI</option>
+								<option value="mozilla">Mozilla</option>
+							</select>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">命令行风格</label>
+							<button id="命令行风格切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">画面增强效果</label>
+							<button id="画面增强切换" class="设置切换按钮 active"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">启用物品光晕</label>
+							<button id="物品光晕切换" class="设置切换按钮 active"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">启用伤害飘字</label>
+							<button id="显示伤害文本切换" class="设置切换按钮 active"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">动画模式</label>
+							<button id="动画模式切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">文本模式</label>
+							<button id="文本模式切换" class="设置切换按钮"></button>
+						</div>
+						<div class="设置行">
+							<label class="设置标签">开启音效</label>
+							<button id="音效切换" class="设置切换按钮 active"></button>
+						</div>
+						<div class="设置行">
+							<label for="相机视野滑块" class="设置标签">相机视野大小</label>
+							<input type="range" id="相机视野滑块" min="5" max="30" value="15">
+							<span id="相机视野值">15</span>
+						</div>
+						<div class="设置行">
+							<label for="小地图大小滑块" class="设置标签">小地图大小</label>
+							<input type="range" id="小地图大小滑块" min="0" max="250" value="150">
+							<span id="小地图大小值">150px</span>
+						</div>
+					</div>
+				</div>
+				<div class="设置页脚">
+					<button id="保存设置按钮" class="菜单按钮">保存并应用</button>
+				</div>
+			</div>
+		</div>
+		

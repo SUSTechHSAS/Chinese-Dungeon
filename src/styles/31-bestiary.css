@@ -1,0 +1,19 @@
+#图鉴分区选择窗口 {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1ae6;
+  border: 2px solid #4a4a4a;
+  border-radius: 12px;
+  padding: 20px;
+  width: 80vmin;
+  max-width: 600px;
+  color: #e0e0e0;
+  z-index: 10000;
+  box-shadow: 0 0 30px #00000080;
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}

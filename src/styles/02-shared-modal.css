@@ -1,0 +1,11 @@
+.重铸弹窗,
+#设置窗口,
+#编辑器属性面板,
+#全局设置窗口 {
+  --ui-bg-color: #333;
+  --ui-border-color: #4a4a4a;
+  --ui-text-color: #e0e0e0;
+  --ui-accent-color: #4caf50;
+  --ui-accent-glow: rgba(76, 175, 80, 0.5);
+  --ui-label-color: #aaa;
+}

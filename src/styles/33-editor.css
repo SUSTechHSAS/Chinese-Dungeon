@@ -1,0 +1,97 @@
+/* -------------地图编辑器------------ */
+#笔刷工具容器 {
+  position: fixed;
+  top: 215px;
+  right: 5px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 8px;
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  width: 150px;
+  box-sizing: border-box;
+}
+.地图编辑器模式 #hudToggle {
+  display: flex !important;
+}
+.地图编辑器模式 #hudToggle {
+  pointer-events: auto;
+}
+设置项目 {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.设置项目 label {
+  font-size: 0.9em;
+  color: #ccc;
+}
+.设置项目 input {
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 8px;
+  border-radius: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.天气选择容器 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 5px;
+}
+.天气选项 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9em;
+}
+.天气选项 input {
+  width: auto;
+}
+#游戏模式选择菜单 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(160deg, #0a0a0a 0%, #1a1a1a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10004;
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+  color: #e0e0e0;
+  font-family: 'HarmonyOS Sans SC', 'MiSans', system-ui, 'color-emoji';
+  pointer-events: auto;
+}
+#游戏模式内容 {
+  text-align: center;
+}
+#游戏模式标题 {
+  font-size: 3.5rem;
+  margin-bottom: 3rem;
+  color: #e0e0e0;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+#游戏模式选项 {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+#effectsContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 997;
+}

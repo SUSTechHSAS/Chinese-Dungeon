@@ -1,0 +1,24 @@
+.浮动文字 {
+  position: fixed;
+  pointer-events: none;
+  font-family: 'HarmonyOS Sans SC', 'MiSans', system-ui, 'color-emoji';
+  font-weight: bold;
+  text-shadow:
+    1px 1px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000;
+  z-index: 10020;
+  transform: translate(-50%, -50%);
+  animation: 浮动上飘 0.8s ease-out forwards;
+}
+@keyframes 浮动上飘 {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -150%) scale(1.5);
+  }
+}

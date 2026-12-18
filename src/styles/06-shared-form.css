@@ -1,0 +1,66 @@
+.热键绑定网格 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.热键绑定条目 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.热键输入 {
+  background: #1e1e1e;
+  border: 1px solid #555;
+  color: #4caf50;
+  padding: 8px;
+  border-radius: 4px;
+  width: 100px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.热键输入:focus,
+.热键输入.capturing {
+  border-color: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+  outline: none;
+}
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 50%;
+  height: 8px;
+  background: #333;
+  outline: none;
+  border-radius: 4px;
+  border: 1px solid #555;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #4caf50;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid #1a1a1a;
+  transition: background 0.2s;
+}
+input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #4caf50;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid #1a1a1a;
+}
+input[type='range']:hover::-webkit-slider-thumb {
+  background: #66bb6a;
+}
+input[type='range']:active::-webkit-slider-thumb {
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+}

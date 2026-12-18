@@ -1,0 +1,74 @@
+#等待界面遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 10025; /* 确保在最上层 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#等待界面遮罩.显示 {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#等待界面窗口 {
+  background: linear-gradient(160deg, #1e1e1e 0%, #2c2c2c 100%);
+  border: 1px solid #4caf50;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 0 50px rgba(76, 175, 80, 0.25);
+  text-align: center;
+  color: #e0e0e0;
+  transform: scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#等待界面遮罩.显示 #等待界面窗口 {
+  transform: scale(1);
+}
+
+.等待动画 {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(76, 175, 80, 0.3);
+  border-top-color: #4caf50;
+  border-radius: 50%;
+  margin: 0 auto 20px auto;
+  animation: 等待旋转 1s linear infinite;
+}
+
+@keyframes 等待旋转 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#等待界面窗口 h2 {
+  margin: 0 0 10px 0;
+  color: #e0e0e0;
+}
+
+#等待界面窗口 p {
+  margin: 0;
+  color: #aaa;
+}
+
+@keyframes 粒子飘落 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(calc(var(--random) * 100 - 50) px, 100vh) scale(0);
+    opacity: 0;
+  }
+}

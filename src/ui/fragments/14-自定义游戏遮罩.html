@@ -1,0 +1,103 @@
+<div id="自定义游戏遮罩" class="重铸遮罩" style="display: none; z-index: 10006;">
+			<div id="自定义游戏窗口" class="重铸弹窗">
+				<div class="重铸弹窗-header">
+					<h3>自定义游戏选项</h3>
+				</div>
+				<div id="自定义游戏选项容器" class="重铸弹窗-items" style="display: flex; flex-direction: column; gap: 15px; padding: 15px; max-height: 60vh;">
+					<div id="难度预设容器" style="display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #444;">
+			    <button id="预设_休闲" class="菜单按钮" style="font-size: 0.9em; padding: 6px 12px; min-width: auto;">休闲</button>
+			    <button id="预设_标准" class="菜单按钮" style="font-size: 0.9em; padding: 6px 12px; min-width: auto;">标准</button>
+			    <button id="预设_挑战" class="菜单按钮" style="font-size: 0.9em; padding: 6px 12px; min-width: auto;">挑战</button>
+			    <button id="预设_极限" class="菜单按钮" style="font-size: 0.9em; padding: 6px 12px; min-width: auto; border-color: #f44336;">极限</button>
+			</div>
+					<div class="设置行" id="选项_怪物等级">
+						<label class="设置标签">开启怪物等级（可能很难！）</label>
+						<button id="设置_开启怪物等级" class="设置切换按钮"></button>
+					</div>
+					<div class="设置行" id="选项_药水增益">
+						<label class="设置标签">开启药水增益怪物</label>
+						<button id="设置_开启药水增益怪物" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_巡逻怪物">
+						<label class="设置标签">开启巡逻怪物</label>
+						<button id="设置_开启巡逻怪物" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_红蓝谜题">
+						<label class="设置标签">开启红蓝砖块谜题</label>
+						<button id="设置_开启红蓝砖块谜题" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_Boss战">
+						<label class="设置标签">开启Boss战</label>
+						<button id="设置_开启Boss战" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_洞穴随机重生">
+						<label class="设置标签">洞穴/迷宫随机重生</label>
+						<button id="设置_洞穴随机重生" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_禁用传送菜单">
+						<label class="设置标签">禁用传送菜单</label>
+						<button id="设置_禁用传送菜单" class="设置切换按钮"></button>
+					</div>
+					<div class="设置行" id="选项_升级奖励">
+						<label class="设置标签">开启升级奖励</label>
+						<button id="设置_开启升级奖励" class="设置切换按钮 active"></button>
+					</div>
+					<div class="设置行" id="选项_极限模式">
+						<label class="设置标签" style="color: #ff8a80;">极限模式 (死亡后直接结算)</label>
+						<button id="设置_极限模式" class="设置切换按钮"></button>
+					</div>
+					<div class="设置行" id="选项_天气系统">
+						<label class="设置标签">天气系统</label>
+						<select id="设置_天气系统" class="重铸弹窗-select">
+							<option value="关闭">关闭</option>
+							<option value="三层一次">三层一次 (默认)</option>
+							<option value="五层一次">五层一次</option>
+							<option value="两层一次">两层一次</option>
+							<option value="大概率随机">大概率随机</option>
+							<option value="低概率随机">低概率随机</option>
+						</select>
+					</div>
+					<div class="设置行" id="选项_陷阱密度">
+						<label class="设置标签">陷阱密度</label>
+						<select id="设置_陷阱密度" class="重铸弹窗-select">
+							<option value="无">无</option>
+							<option value="稀少">稀少</option>
+							<option value="普通">普通</option>
+							<option value="致命">致命</option>
+						</select>
+					</div>
+					<div class="设置行" id="选项_物品掉落率">
+						<label for="设置_物品掉落率" class="设置标签">物品掉落率</label>
+						<input type="range" id="设置_物品掉落率" min="50" max="200" value="100" step="10">
+						<span id="值_物品掉落率">100%</span>
+					</div>
+					
+					<div class="设置行" id="选项_洞穴开阔度">
+						<label for="设置_洞穴开阔度" class="设置标签">洞穴开阔度</label>
+						<input type="range" id="设置_洞穴开阔度" min="40" max="65" value="55" step="1">
+						<span id="值_洞穴开阔度">55%</span>
+					</div>
+					<div class="设置行" id="选项_剔除死胡同">
+						<label for="设置_剔除死胡同" class="设置标签">剔除死胡同</label>
+						<input type="range" id="设置_剔除死胡同" min="0" max="100" value="20" step="5">
+						<span id="值_剔除死胡同">20%</span>
+					</div>
+					<div class="设置行" id="选项_地牢大小">
+						<label for="设置_地牢初始大小" class="设置标签">地牢初始大小</label>
+						<input type="range" id="设置_地牢初始大小" min="50" max="200" value="100" step="10">
+						<span id="值_地牢初始大小">100</span>
+					</div>
+					<div class="设置行" id="选项_房间数量">
+						<label for="设置_初始房间数量" class="设置标签">初始房间数量</label>
+						<input type="range" id="设置_初始房间数量" min="5" max="30" value="15">
+						<span id="值_初始房间数量">15</span>
+					</div>
+					
+				</div>
+				<div class="职业选择页脚">
+					<button id="返回游戏模式选择按钮_自定义" class="菜单按钮" style="background: rgba(150,150,150,0.1); border-color: #aaa; flex: 1;">返回</button>
+					<button id="继续至职业选择按钮" class="菜单按钮" style="flex: 2;">继续</button>
+				</div>
+			</div>
+		</div>
+		

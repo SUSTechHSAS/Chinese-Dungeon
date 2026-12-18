@@ -1,0 +1,88 @@
+/* --- 游戏信息弹窗 --- */
+.game-info-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 10015; /* 确保在最上层 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.game-info-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.game-info-window {
+  background: linear-gradient(160deg, #1e1e1e 0%, #2c2c2c 100%);
+  border: 1px solid #4caf50;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 0 50px rgba(76, 175, 80, 0.25);
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  color: #e0e0e0;
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.game-info-overlay.show .game-info-window {
+  transform: scale(1);
+}
+.game-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+.game-info-header h2 {
+  margin: 0;
+  font-size: 1.6em;
+  color: #4caf50;
+  text-shadow: 0 0 8px rgba(76, 175, 80, 0.5);
+}
+.game-info-content {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 15px; /* for scrollbar */
+  line-height: 1.7;
+}
+.game-info-content h3 {
+  font-size: 1.3em;
+  color: #e0e0e0;
+  border-bottom: 1px dashed #555;
+  padding-bottom: 8px;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+.game-info-content h3:first-child {
+  margin-top: 0;
+}
+.game-info-content ul {
+  list-style-type: disc;
+  padding-left: 25px;
+}
+.game-info-content li {
+  margin-bottom: 10px;
+}
+.info-version-tag {
+  background: #4caf50;
+  color: #1a1a1a;
+  font-size: 0.7em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 10px;
+  font-weight: bold;
+}

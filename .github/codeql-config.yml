@@ -1,0 +1,10 @@
+name: Modular game source
+paths:
+  - src
+  - server
+  - tools
+paths-ignore:
+  - server/native-worker.mjs
+  - public
+  - dist
+  - node_modules

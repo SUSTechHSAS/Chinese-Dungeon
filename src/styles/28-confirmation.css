@@ -1,0 +1,194 @@
+/* --- 自定义确认对话框 --- */
+.确认对话框遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 10008;
+  /* 比死亡遮罩高一级 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: 界面浮现 0.3s ease;
+}
+.确认对话框 {
+  background: linear-gradient(145deg, #1e0000, #3c0000);
+  border: 2px solid #ff4444;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+  text-align: center;
+  color: #e0e0e0;
+  font-family: inherit;
+  max-width: 80%;
+  animation: 界面浮现 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.确认对话框 h3 {
+  margin-top: 0;
+  font-size: 1.4em;
+  color: #ff8a80;
+  text-shadow: 0 0 8px #ff0000;
+}
+.确认对话框 p {
+  margin: 15px 0 25px 0;
+  font-size: 1em;
+  line-height: 1.6;
+  color: #ccc;
+}
+.确认按钮容器 {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.确认按钮 {
+  padding: 12px 28px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  min-width: 120px;
+}
+.确认按钮-确认 {
+  background: linear-gradient(145deg, #c62828, #e53935);
+  color: white;
+}
+.确认按钮-确认:hover {
+  background: linear-gradient(145deg, #d32f2f, #f44336);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 82, 82, 0.4);
+}
+.确认按钮-取消 {
+  background: linear-gradient(145deg, #424242, #616161);
+  color: #e0e0e0;
+}
+.确认按钮-取消:hover {
+  background: linear-gradient(145deg, #616161, #757575);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(100, 100, 100, 0.3);
+}
+
+/* World choices share the game's panel layout. Destructive prompts keep their alert palette. */
+.确认对话框[data-consent] {
+  --accent: #eac281;
+  padding: clamp(16px, 4vmin, 26px);
+  border: 1px solid var(--accent);
+  background: linear-gradient(150deg, #282d30, #14181c);
+  box-shadow:
+    0 14px 48px #0009,
+    inset 0 0 0 4px #ffffff06;
+  color: #e9e7df;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+.确认对话框:is([data-consent='wishing-well'], [data-consent='warp']) {
+  --accent: #83d7d4;
+}
+.确认对话框:is([data-consent='cleansing-stone'], [data-consent='shrine']) {
+  --accent: #a6d696;
+}
+.确认对话框:is([data-consent='altar'], [data-consent='challenge-stone']) {
+  --accent: #d2b6ff;
+}
+.确认对话框[data-consent] > h3 {
+  color: var(--accent);
+  text-shadow: none;
+  font-size: 1.28rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffffff26;
+}
+.确认对话框[data-consent] > p {
+  color: #e1e2de;
+}
+.确认对话框[data-consent] > [role='status'] {
+  font-size: 0.88rem;
+  color: #ffb99b;
+  flex-shrink: 0;
+}
+.确认对话框[data-consent][aria-busy='true'] > [role='status'] {
+  color: var(--accent);
+}
+.确认对话框[data-consent] > [role='status']:empty {
+  display: none;
+}
+.确认对话框[data-consent] .确认按钮 {
+  transition: filter 140ms ease;
+  transform: none;
+  box-shadow: none;
+  border-radius: 7px;
+}
+.确认对话框[data-consent] .确认按钮-确认 {
+  color: #142326;
+  background: var(--accent);
+  font-weight: bold;
+}
+.确认对话框[data-consent] .确认按钮-取消 {
+  color: #e3e7ea;
+  background: #353c42;
+  border: 1px solid #566069;
+}
+.确认对话框[data-consent] .确认按钮:enabled:hover {
+  filter: brightness(1.1);
+}
+.确认对话框[data-consent] .确认按钮:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.确认对话框[data-consent] :is(button, ul):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.许愿装备范围 {
+  display: flex;
+  flex-direction: column;
+  min-height: 72px;
+  gap: 8px;
+}
+.许愿装备范围 h4 {
+  color: var(--accent);
+  font-size: 0.92rem;
+  margin: 0;
+}
+.许愿装备范围 ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
+  gap: 6px;
+  max-height: 30vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #6c8e91 #14181c;
+}
+.许愿装备范围 li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0d101344;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.许愿装备范围 li > :first-child {
+  font-size: 1.18rem;
+  max-width: 2em;
+}
+@media (max-height: 400px), (max-width: 359px) {
+  .确认对话框[data-consent] {
+    padding: 12px;
+  }
+  .确认对话框[data-consent] > h3 {
+    font-size: 1.08rem;
+    padding-bottom: 6px;
+  }
+  .确认对话框[data-consent] > p {
+    font-size: 0.92rem;
+  }
+}

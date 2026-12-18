@@ -1,0 +1,38 @@
+/* 编辑器样式优化 */
+.editor-btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 1.2em;
+  padding: 2px 5px;
+  transition: color 0.2s;
+}
+.editor-btn-icon:hover {
+  color: #fff;
+}
+.editor-btn-icon.delete:hover {
+  color: #ff4444;
+}
+.editor-btn-icon.config:hover {
+  color: #2196f3;
+}
+.editor-section {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.action-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(33, 150, 243, 0.2);
+  border: 1px solid rgba(33, 150, 243, 0.4);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 0.75em;
+  color: #90caf9;
+  margin-right: 5px;
+}

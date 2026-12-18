@@ -1,0 +1,145 @@
+#跳过教程按钮 {
+  font-size: 0.8em;
+  display: block;
+  position: fixed;
+  top: 185px;
+  right: 22px;
+  height: 5vmin;
+  width: 20vmin;
+}
+@media (min-width: 769px) {
+  #跳过教程按钮 {
+    top: 75px;
+  }
+  #回放教程按钮 {
+    top: 15px;
+  }
+}
+@media (max-width: 768px) {
+  #跳过教程按钮 {
+    top: 40px;
+  }
+  #回放教程按钮 {
+    top: 10px;
+  }
+} /* --------------教程---------------*/
+.教程提示窗口 {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #282828f2, #3a3a3af2);
+  color: #e0e0e0;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  z-index: 10002;
+  width: 85%;
+  text-align: center;
+  border: 2px solid #4caf50;
+  animation: 弹窗浮现 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: none;
+  font-family: 'HarmonyOS Sans SC', 'MiSans', system-ui, 'color-emoji';
+}
+.教程提示窗口 p {
+  font-size: 1.1em;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+.教程提示窗口 .关闭按钮 {
+  background: linear-gradient(145deg, rgba(76, 175, 80, 0.9) 30%, rgba(67, 160, 71, 0.9) 100%);
+  box-shadow: 0 2px 8px #4caf5066;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1em;
+  font-family: inherit;
+}
+.教程提示窗口 .关闭按钮:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px #4caf5080;
+  background: linear-gradient(145deg, rgba(67, 160, 71, 0.9) 30%, rgba(58, 140, 62, 0.9) 100%);
+}
+.教程提示窗口.关闭中 {
+  animation: 弹窗消失 0.3s ease-out forwards;
+}
+@keyframes 弹窗消失 {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+#回放教程按钮 {
+  position: fixed;
+  right: 22px;
+  width: 20vmin;
+}
+#教程回放窗口 {
+  display: none;
+  max-width: 90%;
+} /* --- 教程选择菜单 --- */
+#教程关卡选项 {
+  width: 90%;
+  max-width: 600px;
+}
+.教程卡片 {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 20px 25px;
+  margin-bottom: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-align: left;
+}
+.教程卡片:hover {
+  transform: translateY(-3px);
+  border-color: #4caf50;
+  box-shadow: 0 5px 20px rgba(76, 175, 80, 0.2);
+}
+.教程卡片-标题 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+.教程卡片-标题 h3 {
+  margin: 0;
+  font-size: 1.3em;
+  color: #e0e0e0;
+  transition: color 0.3s ease;
+}
+.教程卡片:hover .教程卡片-标题 h3 {
+  color: #4caf50;
+}
+.教程卡片-图标 {
+  font-size: 2.2em;
+  font-family: 'color-emoji';
+}
+.教程卡片-描述 {
+  margin: 0;
+  color: #aaa;
+  line-height: 1.6;
+}
+.教程导航 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+  color: #aaa;
+}
+.教程导航 button {
+  background: linear-gradient(145deg, rgba(76, 175, 80, 0.7) 30%, rgba(67, 160, 71, 0.7) 100%) !important;
+  box-shadow: 0 2px 6px #4caf504d !important;
+  padding: 6px 12px !important;
+  font-size: 0.9em !important;
+}
+.教程导航 button:disabled {
+  background: #555 !important;
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none !important;
+}

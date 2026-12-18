@@ -1,0 +1,112 @@
+/* --- NPC-------流浪奸商 --- */
+:where(#交易窗口, .交易窗口) {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 500px;
+  background: linear-gradient(145deg, rgba(20, 20, 20, 0.95), rgba(40, 40, 40, 0.98));
+  border: 2px solid #4caf50;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7);
+  color: #e0e0e0;
+  z-index: 1001;
+  backdrop-filter: blur(5px);
+  animation: 弹窗浮现 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: none;
+  flex-direction: column;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 80vh;
+}
+:where(#交易窗口, .交易窗口).关闭中 {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  pointer-events: none;
+}
+.窗口标题 {
+  padding: 15px 20px;
+  font-size: 1.3em;
+  color: #4caf50;
+  border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+  text-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+  text-align: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.库存列表 {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+.交易物品条目 {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.交易物品条目 .物品头 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-weight: bold;
+}
+.交易物品条目 .物品描述 {
+  font-size: 0.85em;
+  color: #aaa;
+  line-height: 1.4;
+}
+.交易物品条目:hover {
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+}
+.物品价格 {
+  color: #ffd700;
+  font-size: 0.9em;
+  font-weight: bold;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+.交易底部 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 1px solid rgba(76, 175, 80, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+.玩家金币 {
+  color: #ffd700;
+  font-weight: bold;
+}
+:where(#交易窗口, .交易窗口) .按钮 {
+  padding: 8px 20px;
+  font-size: 1em;
+  border: 2px solid #4caf50;
+  border-radius: 6px;
+  background: linear-gradient(145deg, rgba(76, 175, 80, 0.4), rgba(67, 160, 71, 0.3));
+  color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+:where(#交易窗口, .交易窗口) .按钮:hover {
+  background: linear-gradient(145deg, rgba(76, 175, 80, 0.6), rgba(67, 160, 71, 0.5));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  border-color: #66bb6a;
+}
+:where(#交易窗口, .交易窗口) .按钮:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 5px rgba(76, 175, 80, 0.2);
+}

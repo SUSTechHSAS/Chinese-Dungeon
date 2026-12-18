@@ -16541,7 +16541,7 @@
       $game.initialize("最大堆叠数", 64);
       $game.initialize("地牢大小", 100);
       $game.initialize("存档版本", "v1");
-      $game.initialize("游戏版本", 1534);
+      $game.initialize("游戏版本", 1536);
       $game.platform.document.querySelector(".info-version-tag").innerHTML = `v${$game.data.游戏版本}`;
       $game.platform.document.getElementById("版本信息").textContent = `v${$game.data.游戏版本}`;
       $game.initialize("MAX_EMOJI_FETCH_RETRIES", 3);
@@ -188463,4 +188463,3 @@ ${item4.效果描述}`;
     createHost: /* @__PURE__ */ __name((options) => runtime.createHost(options), "createHost")
   });
 })();
-//# sourceMappingURL=game.js.map

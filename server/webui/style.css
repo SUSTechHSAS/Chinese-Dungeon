@@ -1,0 +1,251 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  color: #e1e5e1;
+  background: #101310;
+  --green: #87ce7c;
+  --border: #344034;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #26342677, transparent 65%);
+  min-height: 100vh;
+}
+header {
+  max-width: 1220px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 24px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--green);
+}
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+a {
+  color: var(--green);
+  text-decoration: none;
+}
+main {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1220px;
+  margin: auto;
+  padding: 0 24px 40px;
+}
+aside,
+.workspace {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #191e19f0;
+  padding: 20px;
+}
+aside {
+  align-self: start;
+}
+.section-title,
+.server-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.server-strip {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+nav {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  border: 1px solid #465046;
+  border-radius: 7px;
+  background: #222922;
+  color: inherit;
+  padding: 10px 12px;
+}
+button {
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+button:hover {
+  border-color: var(--green);
+  background: #2e3a2e;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: #366638;
+  border-color: #69a363;
+}
+button.danger {
+  color: #edaaa5;
+  margin-left: auto;
+}
+button.slot {
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+button.slot.selected {
+  border-color: var(--green);
+  box-shadow: inset 3px 0 var(--green);
+  background: #283628;
+}
+.slot small {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #9baa99;
+}
+.badge {
+  font-size: 12px;
+  color: var(--green);
+}
+.muted,
+.hint {
+  color: #a2aea0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+label {
+  display: grid;
+  gap: 8px;
+  color: #c7d1c5;
+  font-size: 14px;
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+input:focus,
+select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px #87ce7c22;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #74b16b;
+}
+details {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: #bdcfb8;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+#notice {
+  min-height: 22px;
+  color: var(--green);
+  font-size: 14px;
+  line-height: 1.6;
+}
+#notice.error {
+  color: #f1b2a7;
+}
+#trash-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+dialog {
+  border: 1px solid #526850;
+  border-radius: 14px;
+  background: #1c241c;
+  color: #e3e9e1;
+  max-width: 450px;
+  width: calc(100% - 32px);
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(4px);
+}
+dialog p {
+  line-height: 1.8;
+  font-size: 14px;
+  color: #c4cec2;
+}
+@media (max-width: 760px) {
+  header {
+    padding: 24px 16px;
+  }
+  main {
+    grid-template-columns: 1fr;
+    padding: 0 16px 24px;
+  }
+  aside {
+    padding: 16px;
+  }
+  nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 240px;
+    overflow: auto;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .server-strip {
+    align-items: flex-start;
+  }
+  .actions button {
+    flex: 1 1 auto;
+  }
+  button.danger {
+    margin-left: 0;
+  }
+}

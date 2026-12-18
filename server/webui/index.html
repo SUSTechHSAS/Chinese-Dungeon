@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中文地牢 · 服务器管理</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/server/style.css"></head>
+<body><header><div><span class="eyebrow">CHINESE DUNGEON</span><h1>服务器管理</h1></div><a href="/" target="_blank" rel="noopener">进入游戏 ↗</a></header>
+<main><aside><div class="section-title"><h2>存档</h2><button id="new-save">＋ 新建</button></div><nav id="save-list" aria-label="服务器存档"></nav>
+<details><summary>回收站 <span id="trash-count"></span></summary><div id="trash-list"></div></details>
+<p class="hint">每个存档独立保存地图、角色与职业。同名进入不同存档，使用各自的角色。</p></aside>
+<section class="workspace"><div class="server-strip"><span id="server-status">正在读取服务器…</span><button id="save-now">保存当前进度</button></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<form id="config-form"><div class="section-title"><div><span id="active-badge" class="badge"></span><h2 id="editor-title">存档配置</h2></div><span id="saved-time" class="muted"></span></div>
+<div class="fields"><label>存档名称<input id="save-name" maxlength="60" required autocomplete="off"></label>
+<label>地图类型<select id="generator"><option value="default">经典地牢</option><option value="cave">洞穴</option><option value="maze">迷宫</option></select></label>
+<label>难度<select id="difficulty"></select></label><label>指定种子<input id="seed" maxlength="128" placeholder="留空随机生成" autocomplete="off"></label></div>
+<div class="fields"><label>自动回合间隔（ms）<input id="tick-interval" type="number" min="1" max="60000" step="25" value="350" required></label></div>
+<label class="check"><input id="daily" type="checkbox">每日挑战（按服务器上海日期确定开局种子）</label>
+<p id="config-note" class="hint"></p>
+<p class="hint">导入的自制地图保留作者规则，不受这里的难度和地图生成配置影响。</p>
+<details id="custom-section"><summary>自定义规则</summary><div id="custom-fields" class="fields"></div></details>
+<footer class="actions"><button type="button" id="activate" class="primary">切换到此存档</button><button type="submit" id="save-config">保存配置</button><button type="button" id="delete-save" class="danger">删除存档</button></footer>
+</form></section></main>
+<dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="actions"><button value="cancel">取消</button><button id="confirm-ok" value="ok" class="primary">确认</button></div></form></dialog>
+<script src="/server/app.js" type="module"></script></body></html>

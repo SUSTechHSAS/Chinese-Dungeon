@@ -1,0 +1,253 @@
+body:has(.network-team-recovery-overlay) #联机倒地提示 {
+  display: none;
+}
+.network-team-recovery-panel button {
+  color: #f9eff1;
+  background: #38292f;
+  border: 1px solid #80535e;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.network-team-recovery-panel .network-team-recovery-confirm {
+  background: #853a4d;
+  border-color: #e78fa4;
+}
+.network-team-recovery-panel button:focus-visible {
+  outline: 2px solid #ffd7df;
+  outline-offset: 2px;
+}
+.network-team-recovery-panel button:hover:enabled {
+  background: #70404d;
+}
+.network-team-recovery-panel button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+/* 死亡动画 */
+.骷髅图标 {
+  font-family: 'color-emoji';
+  font-size: 80px;
+  animation: 骷髅抖动 1s infinite;
+}
+.死亡文字 {
+  color: white;
+  font-size: 40px;
+  text-shadow: 0 0 10px red;
+  margin-top: 20px;
+}
+.重生选项 {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.重生按钮 {
+  font-family: 'color-emoji';
+  padding: 12px 24px;
+  font-size: 18px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.重生按钮:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+.死亡内容 {
+  text-align: center;
+  animation: 死亡浮现 1s ease-out;
+}
+#死亡遮罩 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(45deg, rgba(20, 0, 0, 0.9) 0%, rgba(60, 0, 0, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10007;
+  animation: 界面浮现 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes 界面浮现 {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#death-display-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10007; /* 比死亡界面低一级 */
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  box-shadow: inset 0 0 250px 80px rgba(0, 0, 0, 0.9);
+}
+body.death-display-active #dungeonCanvas {
+  filter: grayscale(80%) brightness(0.7);
+  transition: filter 0.5s ease-in-out;
+}
+body.death-display-active #death-display-overlay {
+  opacity: 1;
+  animation: death-pulse 1.5s infinite ease-in-out;
+}
+@keyframes death-pulse {
+  0% {
+    box-shadow: inset 0 0 150px 50px rgba(180, 0, 0, 0.6);
+  }
+  50% {
+    box-shadow: inset 0 0 200px 70px rgba(255, 20, 20, 0.8);
+  }
+  100% {
+    box-shadow: inset 0 0 150px 50px rgba(180, 0, 0, 0.6);
+  }
+}
+.死亡内容容器 {
+  font-family: 'color-emoji';
+  background: rgba(10, 0, 0, 0.8);
+  border: 2px solid #ff444480;
+  border-radius: 16px;
+  padding: 40px 60px;
+  box-shadow: 0 0 40px rgba(255, 50, 50, 0.3);
+  text-align: center;
+}
+.骷髅容器 {
+  position: relative;
+  margin-bottom: 30px;
+}
+.动态骷髅 {
+  font-size: 6rem;
+  text-shadow: 0 0 30px #ff0000;
+  animation: 骷髅呼吸 2s ease-in-out infinite;
+  display: inline-block;
+}
+@keyframes 骷髅呼吸 {
+  0% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-5deg);
+    opacity: 0.9;
+  }
+}
+.重生选项 {
+  font-family: 'color-emoji';
+  display: grid;
+  gap: 20px;
+  margin-top: 30px;
+}
+.重生按钮 {
+  font-family: 'color-emoji';
+  padding: 16px 32px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: linear-gradient(145deg, rgba(100, 0, 0, 0.8), rgba(150, 0, 0, 0.6));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ff4444;
+}
+.重生按钮::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+.重生按钮:hover::before {
+  left: 100%;
+}
+.重生按钮:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(255, 50, 50, 0.4);
+}
+.重生按钮:active {
+  transform: translateY(1px);
+}
+#重新开始 {
+  background: linear-gradient(145deg, rgba(50, 50, 50, 0.8), rgba(30, 30, 30, 0.6));
+  border-color: #666;
+}
+@keyframes 粒子飘落 {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(calc(var(--random) * 100 - 50) px, 100vh) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Keep the screen covered while only the dialog moves. Victory shares the mask ID. */
+#死亡遮罩:has(#保留重生),
+.network-team-recovery-overlay.死亡入场,
+#结算界面遮罩.死亡入场.显示 {
+  animation: death-backdrop-in 240ms ease-out backwards;
+}
+#死亡遮罩:has(#保留重生) > :is(.死亡内容容器, .死亡内容容器-命令行),
+.network-team-recovery-overlay.死亡入场 > .network-team-recovery-panel,
+#结算界面遮罩.死亡入场.显示 .结算界面,
+#联机倒地提示 {
+  animation: death-panel-in 360ms cubic-bezier(0.2, 0.8, 0.25, 1) 40ms backwards;
+}
+#结算界面遮罩.死亡入场.显示,
+#结算界面遮罩.死亡入场.显示 .结算界面 {
+  transition: none;
+}
+@keyframes death-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes death-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #死亡遮罩:has(#保留重生),
+  .network-team-recovery-overlay.死亡入场,
+  #死亡遮罩:has(#保留重生) > :is(.死亡内容容器, .死亡内容容器-命令行),
+  .network-team-recovery-overlay.死亡入场 > .network-team-recovery-panel,
+  #死亡遮罩:has(#保留重生) .动态骷髅,
+  #结算界面遮罩.死亡入场.显示,
+  #结算界面遮罩.死亡入场.显示 .结算界面,
+  #联机倒地提示 {
+    animation: none;
+  }
+}

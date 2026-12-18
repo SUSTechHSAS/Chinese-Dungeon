@@ -1,0 +1,9 @@
+/node_modules/
+/runtime/
+/public/
+/dist/
+/.cache/
+/server/native-worker.mjs
+.env
+.env.*
+*.log

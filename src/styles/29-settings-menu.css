@@ -1,0 +1,56 @@
+/* -----------设置----------*/
+.设置菜单 {
+  position: fixed;
+  bottom: -500px;
+  right: 20px;
+  background: #000000e5;
+  border-radius: 12px;
+  padding: 15px;
+  transition: bottom 0.3s ease;
+  z-index: 1003;
+  text-align: center;
+}
+.设置菜单 button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  background: linear-gradient(145deg, rgba(76, 175, 80, 0.9) 30%, rgba(67, 160, 71, 0.9) 100%);
+  box-shadow: 0 4px 20px #4caf504d;
+  color: #fff;
+  border: 2px solid #fff;
+  opacity: 0.95;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1em;
+}
+.设置菜单 button:active {
+  background: #45a049;
+  transform: scale(0.9);
+  box-shadow: 0 0 5px #4caf50cc;
+}
+.设置菜单.显示 {
+  bottom: 160px;
+}
+.设置菜单.隐藏 {
+  animation: 弹窗消失 0.3s ease-out forwards;
+}
+@keyframes 扭曲 {
+  0% {
+    transform: scale(1) skew(0deg);
+  }
+  25% {
+    transform: scale(1.1) skew(5deg);
+  }
+  50% {
+    transform: scale(0.9) skew(-5deg);
+  }
+  75% {
+    transform: scale(1.05) skew(2deg);
+  }
+  100% {
+    transform: scale(1) skew(0deg);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,62 @@
+/* --- 游戏状态控制 --- */
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #dungeonCanvas,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .hud,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .control-pad,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .装备栏,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #小地图容器,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .control-row,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #怪物指示器容器,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #浮动提示框,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .背包弹窗,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #日志面板,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #交易窗口,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .附魔弹窗,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) .宠物遮罩,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #教程提示窗口,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #跳过教程按钮,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #回放教程按钮,
+body:not(.游戏进行中):not(.地图编辑器模式):not(.编辑器游玩模式) #设置菜单 {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+body.游戏进行中 #主菜单容器,
+body.地图编辑器模式 #主菜单容器,
+body.编辑器游玩模式 #主菜单容器 {
+  opacity: 0;
+  pointer-events: none;
+}
+body.初始化 {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+body:not(.地图编辑器模式) #编辑器工具栏,
+body:not(.地图编辑器模式) #编辑器属性面板遮罩,
+body:not(.地图编辑器模式):not(.编辑器游玩模式) #返回编辑器按钮 {
+  display: none;
+}
+.地图编辑器模式 .hud,
+.地图编辑器模式 #怪物指示器容器,
+.地图编辑器模式 #日志面板,
+.地图编辑器模式 #设置菜单,
+.地图编辑器模式 #hudToggle,
+.地图编辑器模式 #回放教程按钮,
+.地图编辑器模式 #跳过教程按钮,
+.地图编辑器模式 #设置按钮 {
+  display: none !important;
+}
+.地图编辑器模式 #融合窗口,
+.编辑器游玩模式 #编辑器工具栏,
+.编辑器游玩模式 #编辑器属性面板遮罩 {
+  display: none;
+}
+body:not(.编辑器游玩模式) #返回编辑器按钮 {
+  display: none;
+}
+.编辑器游玩模式 #回放教程按钮 {
+  display: none !important;
+}
+body:is(.地图编辑器模式, .编辑器游玩模式) #跳过教程按钮 {
+  display: none !important;
+}
